@@ -1,0 +1,30 @@
+node_modules/
+out/
+dist/
+resources/models/
+resources/bin/
+resources/downloads/
+*.part
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.pem
+*.mobileprovision
+.npmrc
+
+# Workstation settings, local app data and test output
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+/data/
+/e2e-*/
+/test-results/
+# The welcome screen can show the local recent-file list.
+/docs/screenshots/welcome.jpg

@@ -1,0 +1,123 @@
+{
+  "name": "tudao",
+  "productName": "TuDao",
+  "version": "1.0.0",
+  "description": "图刀：本地 AI 图片工作台",
+  "author": "NodeGIS",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./out/main/index.js",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "models": "node scripts/download-models.mjs",
+    "e2e": "electron-vite build && node scripts/e2e.cjs",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "electron-vite build && electron-builder --win --dir && node scripts/finish-pack.cjs",
+    "dist:mac": "electron-vite build && electron-builder --mac"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.20.1",
+    "sharp": "0.33.5"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.1.0",
+    "@fontsource/barlow-semi-condensed": "^5.1.0",
+    "@types/node": "^20.16.0",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "electron-vite": "2.3.0",
+    "lucide-react": "0.460.0",
+    "playwright-core": "^1.48.2",
+    "rcedit": "^4.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "zustand": "5.0.1"
+  },
+  "build": {
+    "appId": "local.tudao",
+    "productName": "TuDao",
+    "copyright": "Copyright © 2026 NodeGIS",
+    "afterPack": "scripts/after-pack.cjs",
+    "electronLanguages": [
+      "zh-CN",
+      "zh-TW",
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "extraResources": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "licenses/*.txt",
+      {
+        "from": "resources/models",
+        "to": "models"
+      },
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "**/*",
+          "!realesrgan/*.jpg",
+          "!realesrgan/*.mp4",
+          "!realesrgan/vcomp140d.dll"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "resources/icon.png",
+      "category": "public.app-category.photography",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "artifactName": "TuDao-${version}-mac-${arch}.${ext}",
+      "fileAssociations": [
+        {
+          "ext": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "bmp",
+            "tif",
+            "tiff",
+            "gif",
+            "avif"
+          ],
+          "name": "Image",
+          "role": "Viewer",
+          "rank": "Alternate"
+        }
+      ]
+    },
+    "dmg": {
+      "title": "TuDao ${version}"
+    }
+  }
+}
