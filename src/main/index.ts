@@ -14,11 +14,12 @@ import appIcon from '../../resources/icon.png?asset'
 
 const isMac = process.platform === 'darwin'
 
-// Portable mode on Windows keeps settings and cache next to the executable.
-// A Mac app is signed and read-only, so there they stay in the usual ~/Library/Application Support.
+// Only the portable ZIP has this marker. Installed builds use the OS user data folder.
 // Tests point TUDAO_DATA elsewhere so the shipped folder stays clean.
 if (process.env.TUDAO_DATA) app.setPath('userData', process.env.TUDAO_DATA)
-else if (app.isPackaged && !isMac) app.setPath('userData', join(dirname(process.execPath), 'data'))
+else if (app.isPackaged && process.platform === 'win32' && existsSync(join(dirname(process.execPath), 'portable.txt'))) {
+  app.setPath('userData', join(dirname(process.execPath), 'data'))
+}
 
 const resourcesDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources')
 // The AI engine runs in its own process so heavy work never freezes the window.

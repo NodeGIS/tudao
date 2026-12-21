@@ -17,6 +17,8 @@
 ![Offline](https://img.shields.io/badge/photos-never%20uploaded-3a7d44)
 [![License MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](LICENSE)
 
+**[Windows installer](https://github.com/NodeGIS/tudao/releases/download/v1.0.0/TuDao-1.0.0-win-x64-setup.exe) · [Windows portable](https://github.com/NodeGIS/tudao/releases/download/v1.0.0/TuDao-1.0.0-win-x64.zip) · [Mac download](https://github.com/NodeGIS/tudao/releases/download/v1.0.0/TuDao-1.0.0-mac-arm64.dmg)**
+
 <img src="docs/screenshots/cutout.jpg" alt="TuDao background removal" width="900">
 
 </div>
@@ -27,7 +29,7 @@
 
 - **Your photos stay on your computer.** Every AI model runs locally, with no account, no upload and no network needed. Good for IDs, contracts and family photos you would rather not hand to a website.
 - **One app for everyday photo fixes.** Eleven tools share one canvas and one history, so every step can be undone, compared with the original, or returned to.
-- **Ready to run.** The Windows build is portable: unzip and run, or copy the whole folder to another PC. Models are bundled, with nothing else to download.
+- **Ready to run.** Windows offers an installer and a portable edition. Every build includes the models for offline use.
 - **Uses your graphics card.** DirectML on Windows (NVIDIA, AMD and Intel GPUs) and Core ML on Mac, falling back to the CPU when no GPU is available.
 
 ## Features
@@ -61,11 +63,15 @@ The demo portrait was generated with AI without using a specific person as a ref
 
 ## Download
 
-Packages will be available on the [Releases page](https://github.com/NodeGIS/tudao/releases) once published. You can also [build from source](#building-from-source).
+Pick one file under **Assets** on the [latest release](https://github.com/NodeGIS/tudao/releases/latest). You can skip the automatically generated source code archives.
 
-**Windows 10 / 11 (64-bit):** download `TuDao-<version>-win-x64.zip`, unzip it and run `TuDao.exe`. No installation needed. Settings and cache are kept in the `data/` folder next to it; deleting the folder removes everything.
+| Platform | File | How to start |
+| --- | --- | --- |
+| Windows 10 / 11 x64 installer | `*-win-x64-setup.exe` | Double-click to install, then open TuDao from the Start menu. |
+| Windows 10 / 11 x64 portable | `*-win-x64.zip` | Extract to a writable folder and run `TuDao.exe`. Keep `portable.txt` next to it to store settings and cache in `data/`. |
+| macOS 11 or later, Apple silicon | `*-mac-arm64.dmg` | Open the disk image and drag TuDao to Applications. |
 
-**macOS 11 or later (Apple silicon, M1 and newer):** download `TuDao-<version>-mac-arm64.dmg` and drag TuDao into Applications. This version is not notarized yet, so the first time, **right-click TuDao and choose Open**. After that it opens normally.
+The Windows installer is unsigned and the Mac app has not been notarized by Apple. Download from this repository and verify the SHA-256 digest on the release page. See [Apple’s security guidance](https://support.apple.com/en-us/102445) if macOS cannot verify the developer.
 
 ### System requirements
 
@@ -100,7 +106,7 @@ npm install
 npm run models    # download the models, Real-ESRGAN and VTracer into resources/ (about 1.2 GB)
 python scripts/shrink-models.py resources/models resources/models birefnet-general-lite.onnx isnet-general-use.onnx u2net-human-seg.onnx lama.onnx face-restore-gfpgan.onnx sam2/vision_encoder.onnx sam2/prompt_encoder_mask_decoder.onnx
 npm run dev       # development mode
-npm run dist      # portable Windows build in dist/TuDao
+npm run dist      # Windows installer and portable folder in dist/TuDao
 npm run dist:mac  # Mac dmg (run on a Mac)
 ```
 

@@ -15,6 +15,8 @@
 ![离线](https://img.shields.io/badge/图片-不上传-3a7d44)
 [![许可证 MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](LICENSE)
 
+**[下载 Windows 安装版](https://github.com/NodeGIS/tudao/releases/download/v1.0.0/TuDao-1.0.0-win-x64-setup.exe) · [Windows 绿色版](https://github.com/NodeGIS/tudao/releases/download/v1.0.0/TuDao-1.0.0-win-x64.zip) · [下载 Mac 版](https://github.com/NodeGIS/tudao/releases/download/v1.0.0/TuDao-1.0.0-mac-arm64.dmg)**
+
 <img src="docs/screenshots/cutout.jpg" alt="图刀抠图界面" width="900">
 
 </div>
@@ -23,7 +25,7 @@
 
 - **图片不离开电脑。** 所有 AI 模型都在本机运行，不联网、不注册、不上传，适合证件、合同、家庭照片这类不想交给网站的图。
 - **一个软件做完常见修图。** 十一个工具共用一套画布和历史记录，每一步都能撤销、对比、回到任意一步。
-- **打开就能用。** Windows 版是绿色包，解压即用，可以整个文件夹拷到别的电脑；模型已经内置，不用另外下载。
+- **打开就能用。** Windows 提供安装版和免安装绿色版。各版本都内置模型，无需单独下载。
 - **有显卡就用显卡。** Windows 用 DirectML（NVIDIA、AMD、Intel 显卡都支持），Mac 用 Core ML；没有可用显卡时自动改用处理器。
 
 ## 功能
@@ -57,11 +59,15 @@
 
 ## 下载安装
 
-安装包发布后可在 [Releases](https://github.com/NodeGIS/tudao/releases) 下载。也可以[从源码构建](#从源码构建)。
+在 [最新版本](https://github.com/NodeGIS/tudao/releases/latest) 的 **Assets** 中选择一个适合你电脑的文件。无需下载 GitHub 自动生成的 Source code 压缩包。
 
-**Windows 10 / 11（64 位）**：下载 `TuDao-<版本>-win-x64.zip`，解压后双击 `TuDao.exe`，无需安装。设置和缓存保存在同目录的 `data/` 文件夹里，删除整个文件夹即完全卸载。
+| 平台 | 选择文件 | 安装或启动 |
+| --- | --- | --- |
+| Windows 10 / 11 x64 安装版 | `*-win-x64-setup.exe` | 双击安装，之后从开始菜单打开 |
+| Windows 10 / 11 x64 绿色版 | `*-win-x64.zip` | 完整解压到可写目录，打开 `TuDao.exe`。保留旁边的 `portable.txt`，设置和缓存会保存在 `data/` |
+| macOS 11 及以上，Apple 芯片 | `*-mac-arm64.dmg` | 打开磁盘映像，把 TuDao 拖入「应用程序」 |
 
-**macOS 11 及以上（Apple 芯片，M1 及以后）**：下载 `TuDao-<版本>-mac-arm64.dmg`，打开后把图刀拖进「应用程序」。目前版本没有经过苹果公证，第一次打开请在图刀上**右键 → 打开**，之后正常双击即可。
+本版 Windows 安装包未进行代码签名，Mac 版未经 Apple 公证。请从本仓库下载并核对发布页的 SHA-256。若 macOS 提示无法验证开发者，请参考 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
 
 ### 电脑配置
 
@@ -133,7 +139,7 @@ npm install
 npm run models    # 下载模型、Real-ESRGAN 和 VTracer 到 resources/（约 1.2 GB）
 python scripts/shrink-models.py resources/models resources/models birefnet-general-lite.onnx isnet-general-use.onnx u2net-human-seg.onnx lama.onnx face-restore-gfpgan.onnx sam2/vision_encoder.onnx sam2/prompt_encoder_mask_decoder.onnx
 npm run dev       # 开发模式
-npm run dist      # 打包 Windows 绿色包到 dist/TuDao
+npm run dist      # 生成 Windows 安装包和 dist/TuDao 绿色版目录
 npm run dist:mac  # 打包 Mac dmg（需在 Mac 上运行）
 ```
 

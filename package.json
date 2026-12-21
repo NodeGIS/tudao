@@ -14,7 +14,7 @@
     "models": "node scripts/download-models.mjs",
     "e2e": "electron-vite build && node scripts/e2e.cjs",
     "icon": "node scripts/make-icon.mjs",
-    "dist": "electron-vite build && electron-builder --win --dir && node scripts/finish-pack.cjs",
+    "dist": "electron-vite build && electron-builder --win nsis --x64 --publish never && node scripts/finish-pack.cjs",
     "dist:mac": "electron-vite build && electron-builder --mac"
   },
   "dependencies": {
@@ -83,10 +83,17 @@
     ],
     "win": {
       "target": [
-        "dir"
+        "nsis"
       ],
       "icon": "build/icon.ico",
       "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "TuDao-${version}-win-${arch}-setup.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     },
     "mac": {
       "target": [
